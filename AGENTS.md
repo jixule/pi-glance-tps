@@ -9,7 +9,7 @@
 - 本地仓库：`E:\pi-tach`（目录名没改，包名是 `pi-glance-tps`）
 - 远程：`git@github.com:jixule/pi-glance-tps.git`（public，MIT，默认分支 main）
 - 安装方式：`pi install npm:pi-glance-tps`
-- npm：`pi-glance-tps@0.1.0` 已公开发布；发布配置固定到 `https://registry.npmjs.org/`
+- npm：`pi-glance-tps@0.1.1` 已公开发布；发布配置固定到 `https://registry.npmjs.org/`
 - 设置命令：`/glance-tps`；配置目录：`~/.pi/agent/pi-glance-tps/config.json`（schema version 15）
 - 本机已从 npm 安装 `pi-glance-tps@0.1.0`
 
@@ -45,12 +45,11 @@
 
 - `.github/workflows/publish-npm.yml` 在推送 `v*` 标签时运行；先复用 `validate.yml` 的 Ubuntu 测试矩阵，再校验标签与 `package.json` 版本一致
 - 发布使用 npm Trusted Publishing（GitHub Actions OIDC），不保存 `NPM_TOKEN`；工作流文件名必须与 npm 包设置中的 Trusted Publisher 配置一致：`publish-npm.yml`
-- npm 包已配置 Trusted Publisher（`jixule/pi-glance-tps`、`publish-npm.yml`），等待下一次成功发布完成验证
+- npm 包已配置 Trusted Publisher（`jixule/pi-glance-tps`、`publish-npm.yml`）；带版本标签的工作流通过 OIDC 发布
 - npm 不允许覆盖已发布版本。发布新版本前同步更新 `package.json`、`package-lock.json` 与 `.github/release-notes/vX.Y.Z.md`，提交后推送同名标签
 
 ## 待办 / 未完成
 
-- 发布并推送新版本标签（如 `v0.1.1`），完成 Trusted Publisher 的首次发布验证
 - 如需 CI 绿：手动跑一次，按 Runner 日志逐条修 Linux 侧断言（我看不到日志，需要提供）
 
 ## 已知环境

@@ -1,6 +1,6 @@
 {
   "name": "pi-glance-tps",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A rounded editor and adaptive status line for Pi with live tokens/s.",
   "keywords": [
     "pi-package",

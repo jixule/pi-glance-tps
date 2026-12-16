@@ -7,6 +7,7 @@
 简体中文 · [English](#english)
 
 [![license](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)](LICENSE)
+[![npm](https://img.shields.io/npm/v/pi-glance-tps?style=flat-square)](https://www.npmjs.com/package/pi-glance-tps)
 
 Fork 自 [pi-glance](https://github.com/LinYS77/pi-glance)。实时速度显示已并入状态栏，不再需要单独的速度插件。
 
@@ -18,13 +19,13 @@ Fork 自 [pi-glance](https://github.com/LinYS77/pi-glance)。实时速度显示�
 
 ## 安装
 
-从 npm 安装：
+请通过 npm 安装；GitHub 仓库用于查看源码和反馈问题：
 
 ```bash
 pi install npm:pi-glance-tps
 ```
 
-需要固定版本时使用 `pi install npm:pi-glance-tps@0.1.0`。重启 Pi，或执行 `/reload`。
+需要固定版本时使用 `pi install npm:pi-glance-tps@0.1.1`。重启 Pi，或执行 `/reload`。
 
 ## 功能
 
@@ -106,13 +107,13 @@ Forked from [pi-glance](https://github.com/LinYS77/pi-glance). The live speed di
 
 ## Install
 
-Install from npm:
+Install through npm; the GitHub repository is for source code and issue reports:
 
 ```bash
 pi install npm:pi-glance-tps
 ```
 
-Use `pi install npm:pi-glance-tps@0.1.0` when you want a fixed version. Restart Pi or run `/reload`.
+Use `pi install npm:pi-glance-tps@0.1.1` when you want a fixed version. Restart Pi or run `/reload`.
 
 ## Features
 
