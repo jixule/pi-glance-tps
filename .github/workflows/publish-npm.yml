@@ -5,6 +5,11 @@ name: Publish to npm
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing version tag to publish, for example v0.1.1"
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -21,6 +26,8 @@ jobs:
       id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -39,7 +46,7 @@ jobs:
         shell: bash
         run: |
           package_version="$(node -p "require('./package.json').version")"
-          test "$GITHUB_REF_NAME" = "v${package_version}"
+          test "$RELEASE_TAG" = "v${package_version}"
 
       - name: Publish to npm
         run: npm publish --access public

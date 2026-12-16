@@ -9,18 +9,23 @@ name: GitHub Release
     tags:
       - "v*"
   workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing version tag to release, for example v0.1.1"
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   validate:
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
     uses: ./.github/workflows/validate.yml
 
   update-notes:
     name: Update release notes
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && inputs.tag == ''
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -43,12 +48,14 @@ jobs:
 
   release:
     name: Create GitHub Release
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/') || inputs.tag != ''
     needs: validate
     permissions:
       contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -57,11 +64,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          notes=".github/release-notes/${GITHUB_REF_NAME}.md"
+          notes=".github/release-notes/${RELEASE_TAG}.md"
           test -f "$notes"
-          test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
-          gh release create "$GITHUB_REF_NAME" \
+          test "$RELEASE_TAG" = "v$(node -p "require('./package.json').version")"
+          gh release create "$RELEASE_TAG" \
             --verify-tag \
-            --title "pi-glance-tps ${GITHUB_REF_NAME#v}" \
+            --title "pi-glance-tps ${RELEASE_TAG#v}" \
             --notes-file "$notes" \
             --latest
