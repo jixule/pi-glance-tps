@@ -39,7 +39,11 @@ for (const document of [readme, chineseReadme]) {
 	assert.ok(!document.includes("docs/adr"), "public READMEs must not link to ignored local ADRs");
 	assertIncludes(document, "CONTEXT.md", "both READMEs should link to the maintained design reference");
 
-	assertIncludes(document, "pi install git:github.com/jixule/pi-glance-tps", "both READMEs should document git installation");
+	assertIncludes(document, "pi install npm:pi-glance-tps", "both READMEs should document npm installation");
+	assertIncludes(document, "pi install npm:pi-glance-tps@0.1.0", "both READMEs should document pinned npm installation");
+	assertIncludes(document, "pi update npm:pi-glance-tps", "both READMEs should document npm updates");
+	assert.ok(!document.includes("尚未发布到 npm"), "the Chinese README should not call the package unpublished");
+	assert.ok(!document.includes("not published to npm"), "the English README should not call the package unpublished");
 	assertIncludes(document, "/glance-tps", "both READMEs should name the only settings command");
 	assertIncludes(document, INPUT_SURFACE_IMAGE, "both READMEs should show the input surface");
 	assertIncludes(document, SETTINGS_IMAGE, "both READMEs should show the settings pane");

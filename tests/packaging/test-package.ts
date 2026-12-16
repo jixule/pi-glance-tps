@@ -20,6 +20,9 @@ test("npm package includes the complete source tree and excludes development fil
 	assert.ok(pack);
 	assert.equal(pack.name, "pi-glance-tps");
 	assert.equal(pack.version, manifest.version);
+	assert.equal(manifest.publishConfig?.access, "public", "the package should publish publicly");
+	assert.equal(manifest.publishConfig?.registry, "https://registry.npmjs.org/", "publishing should bypass local registry mirrors");
+	assert.equal(manifest.author?.name, "jixule", "the package author should identify the fork maintainer");
 	assert.deepEqual(manifest.pi.extensions, ["./index.ts"], "Pi entry point remains stable");
 	assert.equal(Object.keys(manifest.dependencies ?? {}).length, 0, "no bundled runtime dependencies");
 	const packed = new Set(pack.files.map((file) => file.path));

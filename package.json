@@ -1,7 +1,7 @@
 {
   "name": "pi-glance-tps",
   "version": "0.1.0",
-  "description": "A rounded editor and adaptive status line for Pi.",
+  "description": "A rounded editor and adaptive status line for Pi with live tokens/s.",
   "keywords": [
     "pi-package",
     "pi",
@@ -17,7 +17,10 @@
   "engines": {
     "node": ">=22.19.0"
   },
-  "author": "pi-glance-tps contributors (fork of pi-glance by linys77)",
+  "author": {
+    "name": "jixule",
+    "url": "https://github.com/jixule"
+  },
   "contributors": [
     {
       "name": "linys77",
@@ -61,7 +64,8 @@
     "typescript": "5.9.3"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
     "check": "tsc --noEmit",

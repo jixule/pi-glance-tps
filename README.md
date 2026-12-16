@@ -18,13 +18,13 @@ Fork 自 [pi-glance](https://github.com/LinYS77/pi-glance)。实时速度显示�
 
 ## 安装
 
-从 GitHub 安装（尚未发布到 npm）：
+从 npm 安装：
 
 ```bash
-pi install git:github.com/jixule/pi-glance-tps
+pi install npm:pi-glance-tps
 ```
 
-需要固定版本时加 `@v0.1.0`。重启 Pi，或执行 `/reload`。
+需要固定版本时使用 `pi install npm:pi-glance-tps@0.1.0`。重启 Pi，或执行 `/reload`。
 
 ## 功能
 
@@ -81,7 +81,7 @@ pi install git:github.com/jixule/pi-glance-tps
 ## 更新
 
 ```bash
-pi update git:github.com/jixule/pi-glance-tps
+pi update npm:pi-glance-tps
 ```
 
 ## 参与贡献
@@ -106,13 +106,13 @@ Forked from [pi-glance](https://github.com/LinYS77/pi-glance). The live speed di
 
 ## Install
 
-From GitHub (not published to npm):
+Install from npm:
 
 ```bash
-pi install git:github.com/jixule/pi-glance-tps
+pi install npm:pi-glance-tps
 ```
 
-Pin a release with `@v0.1.0` when you want a fixed version. Restart Pi or run `/reload`.
+Use `pi install npm:pi-glance-tps@0.1.0` when you want a fixed version. Restart Pi or run `/reload`.
 
 ## Features
 
@@ -169,7 +169,7 @@ Previews use example data.
 ## Update
 
 ```bash
-pi update git:github.com/jixule/pi-glance-tps
+pi update npm:pi-glance-tps
 ```
 
 ## Contributing
