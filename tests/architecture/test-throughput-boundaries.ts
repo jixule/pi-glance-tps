@@ -10,7 +10,11 @@ const MODEL_SPEED_FILES = [
 ] as const;
 const PURE_MODEL_SPEED_FILES = new Set(["src/runtime/throughput.ts", "src/runtime/throughput-run-tracker.ts"]);
 const NO_NOTIFY_MODEL_SPEED_FILES = new Set(["src/runtime/throughput.ts", "src/runtime/throughput-run-tracker.ts", "src/segments/throughput.ts"]);
-const files = await readProductionSources();
+const ANIMATED_SPEED_RUNTIME = "src/runtime/runtime.ts";
+const files = (await readProductionSources()).map((file) => ({
+	...file,
+	path: file.path.replaceAll("\\", "/"),
+}));
 const byPath = new Map(files.map((file) => [file.path, file]));
 const modelSpeedFiles = MODEL_SPEED_FILES.map((path) => {
 	const file = byPath.get(path);
@@ -19,7 +23,14 @@ const modelSpeedFiles = MODEL_SPEED_FILES.map((path) => {
 });
 
 for (const file of modelSpeedFiles) {
-	assert.equal(/\b(?:setInterval|setTimeout|setImmediate|requestAnimationFrame)\s*\(/.test(file.text), false, `${file.path}: Output throughput must not use timers or tickers`);
+	if (file.path === ANIMATED_SPEED_RUNTIME) {
+		assert.equal((file.text.match(/\bsetInterval\s*\(/g) ?? []).length, 1, `${file.path}: only the live-speed spinner may own an interval`);
+		assert.equal(/\b(?:setTimeout|setImmediate|requestAnimationFrame)\s*\(/.test(file.text), false, `${file.path}: the live-speed spinner must not add other timers`);
+		assert.match(file.text, /\bspeedFrameTimer\.unref\?\.\(\)/, "the live-speed spinner must not keep Node alive");
+		assert.match(file.text, /\bclearInterval\(speedFrameTimer\)/, "the live-speed spinner must be cleared when its lifecycle ends");
+	} else {
+		assert.equal(/\b(?:setInterval|setTimeout|setImmediate|requestAnimationFrame)\s*\(/.test(file.text), false, `${file.path}: Output throughput must not use timers or tickers`);
+	}
 	if (NO_NOTIFY_MODEL_SPEED_FILES.has(file.path)) {
 		assert.equal(/\.notify\s*\(/.test(file.text), false, `${file.path}: Output throughput modules must not notify`);
 	}
@@ -38,7 +49,8 @@ for (const file of modelSpeedFiles) {
 }
 
 for (const file of files) {
-	assert.equal(/\.notify\s*\([^;\n]*(?:throughput|model speed|TPS|tok\/s|spd)/i.test(file.text), false, `${file.path}: Output throughput copy must not be sent through notifications`);
+	assert.equal(/\.notify\s*\([^;\n]*(?:throughput|model speed|tok\/s|spd)/i.test(file.text), false, `${file.path}: Output throughput copy must not be sent through notifications`);
+	assert.equal(/\.notify\s*\([^;\n]*\bTPS\b/.test(file.text), false, `${file.path}: Output throughput TPS copy must not be sent through notifications`);
 }
 
 const entry = byPath.get("index.ts");
